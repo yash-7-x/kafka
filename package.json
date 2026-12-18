@@ -1,0 +1,41 @@
+{
+  "name": "kafka-event-streaming",
+  "version": "1.0.0",
+  "description": "Educational event-driven e-commerce order platform using Apache Kafka, Node.js, and Express.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "consumer:notification": "node src/consumers/notification.consumer.js",
+    "consumer:analytics": "node src/consumers/analytics.consumer.js",
+    "topics:create": "node scripts/create-topics.js",
+    "topics:inspect": "node scripts/inspect-topics.js",
+    "groups:inspect": "node scripts/inspect-consumer-groups.js",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f kafka",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "kafka",
+    "event-driven",
+    "kafkajs",
+    "express",
+    "microservices"
+  ],
+  "author": "Yash",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "kafkajs": "^2.2.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "supertest": "^7.1.4"
+  }
+}
